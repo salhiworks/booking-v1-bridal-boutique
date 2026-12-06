@@ -248,21 +248,21 @@ function RowActions({
   return (
     <div className={`flex flex-wrap items-center gap-1.5 ${stretch ? '' : 'justify-end'}`}>
       {row.status === 'pending' && (
-        <button type="button" disabled={busy} onClick={() => void onChange(row, 'confirmed')} className="btn-primary min-h-[40px] px-4 text-[14px]">
+        <button type="button" disabled={busy} onClick={() => void onChange(row, 'confirmed')} className="btn-primary min-h-[44px] sm:min-h-[40px] px-4 text-[14px]">
           <Check size={15} aria-hidden="true" /> Confirm<span className="sr-only"> {row.full_name}</span>
         </button>
       )}
       {row.status === 'confirmed' && (
-        <button type="button" disabled={busy} onClick={() => void onChange(row, 'completed')} className="btn-secondary min-h-[40px] px-4 text-[14px]">
+        <button type="button" disabled={busy} onClick={() => void onChange(row, 'completed')} className="btn-secondary min-h-[44px] sm:min-h-[40px] px-4 text-[14px]">
           Mark completed<span className="sr-only"> for {row.full_name}</span>
         </button>
       )}
       {(row.status === 'pending' || row.status === 'confirmed') && (
-        <button type="button" disabled={busy} onClick={() => onCancel(row.id)} className="btn-quiet min-h-[40px] px-3 text-[14px] text-danger hover:bg-danger-soft">
+        <button type="button" disabled={busy} onClick={() => onCancel(row.id)} className="btn-quiet min-h-[44px] sm:min-h-[40px] px-3 text-[14px] text-danger hover:bg-danger-soft">
           <X size={15} aria-hidden="true" /> Cancel<span className="sr-only"> {row.full_name}’s appointment</span>
         </button>
       )}
-      <button type="button" onClick={() => onOpen(row.id)} className="btn-quiet min-h-[40px] px-3 text-[14px]">
+      <button type="button" onClick={() => onOpen(row.id)} className="btn-quiet min-h-[44px] sm:min-h-[40px] px-3 text-[14px]">
         Details<span className="sr-only"> for {row.full_name}</span>
         <ChevronRight size={15} aria-hidden="true" />
       </button>
@@ -382,19 +382,19 @@ function DetailsDrawer({
         <div className="mt-5 flex flex-wrap items-center gap-2" role="group" aria-label="Quick actions">
           <StatusBadge status={row.status} />
           {row.status === 'pending' && (
-            <button type="button" className="btn-primary min-h-[40px] px-4 text-[14px]" disabled={saving} onClick={() => void quick('confirmed')}>
+            <button type="button" className="btn-primary min-h-[44px] sm:min-h-[40px] px-4 text-[14px]" disabled={saving} onClick={() => void quick('confirmed')}>
               Confirm
             </button>
           )}
           {row.status === 'confirmed' && (
-            <button type="button" className="btn-secondary min-h-[40px] px-4 text-[14px]" disabled={saving} onClick={() => void quick('completed')}>
+            <button type="button" className="btn-secondary min-h-[44px] sm:min-h-[40px] px-4 text-[14px]" disabled={saving} onClick={() => void quick('completed')}>
               Mark completed
             </button>
           )}
           {(row.status === 'pending' || row.status === 'confirmed') && (
             <button
               type="button"
-              className="btn-quiet min-h-[40px] text-[14px] text-danger hover:bg-danger-soft"
+              className="btn-quiet min-h-[44px] sm:min-h-[40px] text-[14px] text-danger hover:bg-danger-soft"
               disabled={saving}
               onClick={() => {
                 setStatus('cancelled')

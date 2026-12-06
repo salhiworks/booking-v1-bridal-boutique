@@ -65,7 +65,7 @@ export default function Overview() {
       {zoneHint && (
         <p className="mb-6 rounded-xl border border-warn/30 bg-warn-soft px-4 py-3 text-[15px] text-ink">
           Your time zone is still the sample default (America/New_York).{' '}
-          <Link to="/admin/settings" className="font-bold text-primary underline underline-offset-4">
+          <Link to="/admin/settings" className="font-bold text-primary-dark underline underline-offset-4">
             Check it in Boutique settings
           </Link>
           .
@@ -91,7 +91,7 @@ export default function Overview() {
                 <h2 id="ov-pending" className="text-[19px]">
                   New requests
                 </h2>
-                <Link to="/admin/appointments" className="btn-quiet min-h-[40px] text-[14px]">
+                <Link to="/admin/appointments" className="btn-quiet min-h-[44px] sm:min-h-[40px] text-[14px]">
                   All appointments <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               </div>
@@ -106,11 +106,13 @@ export default function Overview() {
                       <div className="min-w-0">
                         <p className="font-bold">{r.full_name}</p>
                         <p className="tnum text-[14px] text-ink-muted">
-                          {r.services?.name} · {r.appointment_date === todayKey ? 'Today' : formatDateKey(r.appointment_date, 'short')},{' '}
-                          {formatDbTime(r.start_time)}
+                          {r.services?.name} ·{' '}
+                          <span className="whitespace-nowrap">
+                            {r.appointment_date === todayKey ? 'Today' : formatDateKey(r.appointment_date, 'short')}, {formatDbTime(r.start_time)}
+                          </span>
                         </p>
                       </div>
-                      <button type="button" disabled={busyId === r.id} onClick={() => void confirm(r)} className="btn-primary min-h-[40px] px-4 text-[14px]">
+                      <button type="button" disabled={busyId === r.id} onClick={() => void confirm(r)} className="btn-primary min-h-[44px] sm:min-h-[40px] px-4 text-[14px]">
                         <Check size={15} aria-hidden="true" /> Confirm<span className="sr-only"> {r.full_name}</span>
                       </button>
                     </li>
@@ -162,7 +164,7 @@ function Metric({ label, value, accent = false, to }: { label: string; value: nu
   const body = (
     <>
       <span className="block text-[14px] text-ink-muted">{label}</span>
-      <span className={`tnum mt-2 block font-display text-[34px] font-medium leading-none ${accent ? 'text-primary' : 'text-ink'}`}>{value}</span>
+      <span className={`tnum mt-2 block font-display text-[34px] font-medium leading-none ${accent ? 'text-primary-dark' : 'text-ink'}`}>{value}</span>
     </>
   )
   return to ? (

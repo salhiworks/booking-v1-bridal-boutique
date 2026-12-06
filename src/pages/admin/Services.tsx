@@ -103,7 +103,7 @@ export default function Services() {
               <div className="flex shrink-0 gap-2">
                 <button
                   type="button"
-                  className="btn-secondary min-h-[40px] px-4 text-[14px]"
+                  className="btn-secondary min-h-[44px] sm:min-h-[40px] px-4 text-[14px]"
                   onClick={() =>
                     setDraft({
                       id: s.id,
@@ -118,11 +118,11 @@ export default function Services() {
                   <Pencil size={15} aria-hidden="true" /> Edit<span className="sr-only"> {s.name}</span>
                 </button>
                 {s.is_active ? (
-                  <button type="button" className="btn-quiet min-h-[40px] text-[14px] text-danger hover:bg-danger-soft" onClick={() => setToggle(s)}>
+                  <button type="button" className="btn-quiet min-h-[44px] sm:min-h-[40px] text-[14px] text-danger hover:bg-danger-soft" onClick={() => setToggle(s)}>
                     Deactivate<span className="sr-only"> {s.name}</span>
                   </button>
                 ) : (
-                  <button type="button" className="btn-quiet min-h-[40px] text-[14px]" disabled={busy} onClick={() => void setActive(s, true)}>
+                  <button type="button" className="btn-quiet min-h-[44px] sm:min-h-[40px] text-[14px]" disabled={busy} onClick={() => void setActive(s, true)}>
                     Activate<span className="sr-only"> {s.name}</span>
                   </button>
                 )}

@@ -89,7 +89,7 @@ export function HoursBand() {
                   )}
                   {email && (
                     <li className="max-w-full">
-                      <a href={`mailto:${email}`} className="inline-flex min-h-[44px] max-w-full items-center break-all text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+                      <a href={`mailto:${email}`} className="inline-flex min-h-[44px] max-w-full items-center text-ink [overflow-wrap:anywhere] underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
                         {email}
                       </a>
                     </li>

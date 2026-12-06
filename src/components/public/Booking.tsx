@@ -259,7 +259,7 @@ export function Booking() {
           <div className="mt-10 grid grid-cols-1 gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-10">
             <div ref={cardRef} className="panel scroll-mt-28 p-5 sm:p-8 lg:col-span-8 lg:p-10">
               {step !== 'done' && (
-                <ol className="mb-8 grid grid-cols-3 gap-3" aria-label="Booking steps">
+                <ol className="mb-8 flex gap-3" aria-label="Booking steps">
                   {STEPS.map(({ n, label }) => {
                     const current = step === n
                     const complete = typeof step === 'number' && n < step
@@ -274,7 +274,7 @@ export function Booking() {
                           {complete ? <Check size={18} strokeWidth={2} /> : two(n)}
                         </span>
                         <span
-                          className={`text-[13px] font-semibold uppercase tracking-[0.12em] ${
+                          className={`text-[12px] font-semibold uppercase leading-tight tracking-[0.1em] sm:text-[13px] sm:tracking-[0.12em] ${
                             current ? 'text-ink' : 'sr-only text-ink-muted sm:not-sr-only'
                           }`}
                         >
@@ -287,7 +287,7 @@ export function Booking() {
                       <li
                         key={n}
                         aria-current={current ? 'step' : undefined}
-                        className={`border-t-2 pt-2 ${current ? 'border-primary' : complete ? 'border-ink' : 'border-line'}`}
+                        className={`min-w-0 border-t-2 pt-2 sm:flex-1 ${current ? 'flex-[2] border-primary' : complete ? 'flex-1 border-ink' : 'flex-1 border-line'}`}
                       >
                         {complete ? (
                           <button type="button" onClick={() => go(n)} className="flex min-h-[44px] w-full items-center gap-2.5 text-left">

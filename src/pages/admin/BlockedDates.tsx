@@ -172,7 +172,7 @@ function DateList({ rows, onRemove }: { rows: BlockedDate[]; onRemove: (r: Block
             <p className="tnum font-bold">{formatDateKey(r.blocked_date, 'withYear')}</p>
             <p className="truncate text-[15px] text-ink-muted">{r.reason || 'No reason given'}</p>
           </div>
-          <button type="button" className="btn-quiet min-h-[40px] shrink-0 text-[14px] text-danger hover:bg-danger-soft" onClick={() => onRemove(r)}>
+          <button type="button" className="btn-quiet min-h-[44px] sm:min-h-[40px] shrink-0 text-[14px] text-danger hover:bg-danger-soft" onClick={() => onRemove(r)}>
             <Trash2 size={15} aria-hidden="true" /> Remove<span className="sr-only"> {formatDateKey(r.blocked_date)}</span>
           </button>
         </li>

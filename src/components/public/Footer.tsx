@@ -48,7 +48,7 @@ export function Footer() {
         <div className="double-rule mt-12" aria-hidden="true" />
 
         <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
             <h2 className="eyebrow text-ink-muted">Visit</h2>
             {address && (
               <p className="mt-3 text-[16px] leading-relaxed text-ink">
@@ -60,7 +60,7 @@ export function Footer() {
               </p>
             )}
           </div>
-          <div className="lg:col-span-3">
+          <div className="min-w-0 lg:col-span-4">
             <h2 className="eyebrow text-ink-muted">Contact</h2>
             <ul className="mt-2 text-[16px]">
               {phone && (
@@ -72,7 +72,7 @@ export function Footer() {
               )}
               {email && (
                 <li>
-                  <a href={`mailto:${email}`} className={`${footLink} break-all`}>
+                  <a href={`mailto:${email}`} className={`${footLink} [overflow-wrap:anywhere]`}>
                     {email}
                   </a>
                 </li>

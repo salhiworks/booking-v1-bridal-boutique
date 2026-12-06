@@ -43,7 +43,7 @@ export function Hero() {
               className="relative -ml-[0.16em] -mt-[0.6em] text-[clamp(50px,15vw,68px)] leading-[0.98] tracking-[-0.025em] md:-ml-[calc(2.5rem+44px)] md:mt-0 md:text-[clamp(56px,7vw,72px)] lg:-ml-[calc(3.5rem+52px)] lg:text-[clamp(72px,7.2vw,118px)]"
             >
               {COPY.heroLines.map((line) => (
-                <span key={line} className="block w-fit bg-page pb-[0.06em] pl-[0.16em] pr-[0.18em]">
+                <span key={line} className="block w-fit bg-page pb-[0.06em] pl-[0.16em] pr-[0.18em] last:pb-[0.24em]">
                   {line}
                 </span>
               ))}
