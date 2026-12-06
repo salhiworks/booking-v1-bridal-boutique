@@ -124,8 +124,12 @@ export function Booking() {
     const kind = pendingFocus.current
     if (!kind) return
     pendingFocus.current = null
-    if (kind === 'step' && cardRef.current) scrollThenFocus(cardRef.current, headingRef.current)
-    else scrollThenFocus(sectionRef.current, titleRef.current)
+    // On short screens (a 320×640 phone) the step heading leads, so the first times stay above the fold;
+    // otherwise the whole card, stepper included, comes into view.
+    if (kind === 'step' && cardRef.current) {
+      const short = window.innerHeight < 700 && headingRef.current
+      scrollThenFocus(short ? headingRef.current : cardRef.current, headingRef.current)
+    } else scrollThenFocus(sectionRef.current, titleRef.current)
   }, [focusTick])
 
   const go = (s: Step) => {
@@ -213,7 +217,7 @@ export function Booking() {
   const price = service ? formatFee(service.price) : null
 
   return (
-    <section ref={sectionRef} id="book" aria-labelledby="book-title" className="scroll-mt-28 border-t border-line">
+    <section ref={sectionRef} id="book" aria-labelledby="book-title" className="border-t border-line">
       <div className="wrap py-16 sm:py-20 lg:py-28">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-7">
@@ -257,7 +261,7 @@ export function Booking() {
           </div>
         ) : (
           <div className="mt-10 grid grid-cols-1 gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-10">
-            <div ref={cardRef} className="panel scroll-mt-28 p-5 sm:p-8 lg:col-span-8 lg:p-10">
+            <div ref={cardRef} className="panel p-5 sm:p-8 lg:col-span-8 lg:p-10">
               {step !== 'done' && (
                 <ol className="mb-8 flex gap-3" aria-label="Booking steps">
                   {STEPS.map(({ n, label }) => {

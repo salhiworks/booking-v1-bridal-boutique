@@ -16,7 +16,7 @@ export function Services() {
   const rows = Math.max(1, Math.ceil(services.length / 2))
 
   return (
-    <section id="services" aria-labelledby="services-title" className="scroll-mt-28">
+    <section id="services" aria-labelledby="services-title">
       <div className="wrap py-16 sm:py-20 lg:py-28">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-7">
