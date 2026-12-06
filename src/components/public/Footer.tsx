@@ -98,7 +98,7 @@ export function Footer() {
 
         <div className="flex flex-col gap-2 border-t border-line pt-5 text-[14px] text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {shown}. Every request stays pending until the boutique confirms it.
+            © {year} {shown}
           </p>
           <Link to="/admin" className="inline-flex min-h-[44px] items-center text-ink-muted underline-offset-4 hover:text-ink hover:underline">
             Boutique team sign-in

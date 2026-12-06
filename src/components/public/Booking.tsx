@@ -347,13 +347,14 @@ export function Booking() {
                                 </span>
                               </span>
                             </span>
+                            {/* A radio-style mark: one appointment is chosen at a time. */}
                             <span
                               aria-hidden="true"
-                              className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center border ${
-                                on ? 'border-primary bg-primary text-white' : 'border-field'
+                              className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 bg-white ${
+                                on ? 'border-primary' : 'border-field'
                               }`}
                             >
-                              {on && <Check size={14} strokeWidth={3} />}
+                              {on && <span className="h-2.5 w-2.5 rounded-full bg-primary" />}
                             </span>
                           </button>
                         )

@@ -23,7 +23,7 @@ export const COPY = {
   heroLabel: 'Bridal boutique · By appointment',
   /** The cover headline, one entry per line (two or three words each). */
   heroLines: ['Time set', 'aside for', 'your gown.'],
-  heroDek: 'Private gown appointments for you and your guests. Choose an appointment and a time online; the boutique confirms every request.',
+  heroDek: 'Private gown appointments for you and your guests. Choose an appointment, then request a time online.',
   menuIntro:
     'Every appointment is private. Each one shows its length and fee before you request it, so you know what to expect.',
   prepare: [
