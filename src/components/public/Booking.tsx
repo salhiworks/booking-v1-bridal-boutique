@@ -160,7 +160,10 @@ export function Booking() {
     setErrors(found)
     const firstBad = (['full_name', 'email', 'phone', 'notes'] as const).find((k) => found[k])
     if (firstBad) {
-      document.getElementById(`bk-${firstBad}`)?.focus()
+      // Scroll first (the .input scroll-margin keeps it and its label below the sticky header), then focus
+      // without a second scroll: a plain focus() on a smooth-scrolling page can ignore scroll-margin.
+      const field = document.getElementById(`bk-${firstBad}`)
+      if (field) scrollThenFocus(field, field)
       return
     }
     setSubmitting(true)
