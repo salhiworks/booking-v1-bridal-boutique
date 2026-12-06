@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  /* Bodoni Moda, roman only, with its optical sizes: hairlines stay fine at display sizes. */
+  h1, h2, h3, h4 {
+    @apply font-display font-normal text-ink;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+  }
+  /* One clear focus style everywhere: never removed without a replacement. */
+  :focus-visible {
+    outline: 3px solid #A9505F;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: #F6E3E5;
+  }
+  ::selection {
+    background: #F6E3E5;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-10;
+  }
+  /* Small letter-spaced labels in Albert Sans. */
+  .eyebrow {
+    @apply font-sans text-[12px] font-semibold uppercase tracking-[0.2em] text-ink;
+  }
+  .smallcaps {
+    @apply font-sans font-semibold uppercase tracking-[0.14em];
+  }
+  /* Prices, durations, times and dates line up in columns. */
+  .tnum {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-none px-5 font-sans text-[15px] font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-primary-dark;
+  }
+  .btn-secondary {
+    @apply btn border border-ink/80 bg-white text-ink hover:border-primary hover:text-primary-dark;
+  }
+  .btn-quiet {
+    @apply btn px-3 text-primary-dark hover:bg-primary-tint;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-[#8a1f1f];
+  }
+
+  /* The only motion on the public site: a thin underline that grows in 200 ms (off under reduced motion). */
+  .link-grow {
+    @apply inline-flex min-h-[44px] items-center gap-2 font-semibold text-primary-dark;
+  }
+  .link-grow .grow-line {
+    padding-bottom: 3px;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 2.25rem 1px;
+    transition: background-size 200ms ease-out;
+  }
+  .link-grow:hover .grow-line,
+  .link-grow:focus-visible .grow-line {
+    background-size: 100% 1px;
+  }
+
+  /* Navigation and inline links: no line at rest, a full-width hairline on hover and focus. */
+  .link-under {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0 1px;
+    transition: background-size 200ms ease-out;
+  }
+  .link-under:hover,
+  .link-under:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[15px] font-semibold text-ink;
+  }
+  .field-hint {
+    @apply mt-1.5 text-[14px] leading-snug text-ink-muted;
+  }
+  .field-error {
+    @apply mt-1.5 text-[14px] font-bold leading-snug text-danger;
+  }
+  .input {
+    @apply block min-h-[44px] w-full rounded-none border border-field bg-white px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-soft transition-colors focus:border-primary focus-visible:outline-offset-0;
+  }
+  .input[aria-invalid='true'] {
+    @apply border-danger;
+  }
+
+  .panel {
+    @apply rounded-none border border-line bg-white;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-none bg-[#F1E7E4];
+  }
+  /* Two thin rules, like a printed band. */
+  .double-rule {
+    @apply h-[5px] border-y border-ink/70;
+  }
+}
