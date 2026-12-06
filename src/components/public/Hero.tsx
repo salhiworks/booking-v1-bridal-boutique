@@ -36,11 +36,11 @@ export function Hero() {
           />
         </figure>
 
-        <div className="relative flex flex-col justify-between px-5 pb-14 sm:px-8 md:py-14 md:pl-10 md:pr-8 lg:pb-12 lg:pl-14 lg:pr-10 lg:pt-16 xl:pr-16">
+        <div className="relative flex flex-col justify-between px-5 pb-14 sm:px-8 md:py-14 md:pl-10 md:pr-8 lg:pb-8 lg:pl-14 lg:pr-10 lg:pt-10 xl:pr-16">
           <div>
             <h1
               id="hero-title"
-              className="relative -ml-[0.16em] -mt-[0.6em] text-[clamp(50px,15vw,68px)] leading-[0.98] tracking-[-0.025em] md:-ml-[calc(2.5rem+44px)] md:mt-0 md:text-[clamp(56px,7vw,72px)] lg:-ml-[calc(3.5rem+52px)] lg:text-[clamp(72px,7.2vw,118px)]"
+              className="relative -ml-[0.16em] -mt-[0.6em] text-[clamp(50px,15vw,68px)] leading-[0.98] tracking-[-0.025em] md:-ml-[calc(2.5rem+44px)] md:mt-0 md:text-[clamp(56px,7vw,72px)] lg:-ml-[calc(3.5rem+52px)] lg:text-[clamp(62px,5.8vw,100px)]"
             >
               {COPY.heroLines.map((line) => (
                 <span key={line} className="block w-fit bg-page pb-[0.06em] pl-[0.16em] pr-[0.18em] last:pb-[0.24em]">
@@ -48,20 +48,28 @@ export function Hero() {
                 </span>
               ))}
             </h1>
-            <p className="eyebrow mt-8 min-h-[18px] text-ink-muted md:mt-10">
-              {name ? `${name} · By appointment` : setup === 'loading' ? '' : COPY.heroLabel}
+            <p className="eyebrow mt-8 min-h-[18px] text-ink-muted md:mt-10 lg:mt-6">
+              {name ? (
+                <>
+                  {name} · <span className="whitespace-nowrap">By appointment</span>
+                </>
+              ) : setup === 'loading' ? (
+                ''
+              ) : (
+                COPY.heroLabel
+              )}
             </p>
             <p className="mt-4 max-w-[30rem] text-[18px] leading-relaxed text-ink lg:text-[19px]">{COPY.heroDek}</p>
             <button
               type="button"
               onClick={() => requestBooking({})}
-              className="btn-primary mt-8 h-[56px] w-full px-8 text-[14px] uppercase tracking-[0.16em] sm:w-auto"
+              className="btn-primary mt-8 h-[56px] lg:mt-7 w-full px-8 text-[14px] uppercase tracking-[0.16em] sm:w-auto"
             >
               Book an appointment
             </button>
           </div>
 
-          <div className="mt-12 hidden items-end justify-between gap-8 lg:flex">
+          <div className="mt-12 hidden items-end justify-between gap-8 lg:mt-6 lg:flex">
             <nav aria-label="On this page" className="hidden min-w-0 flex-1 xl:block">
               <p className="eyebrow text-ink-muted">Inside</p>
               <ol className="mt-3 border-t border-ink/80">
@@ -75,7 +83,7 @@ export function Hero() {
                 ))}
               </ol>
             </nav>
-            <figure className="ml-auto w-[170px] shrink-0 xl:w-[196px]">
+            <figure className="ml-auto w-[150px] shrink-0 xl:w-[164px]">
               <img
                 src={images.lace.src}
                 alt={images.lace.alt}

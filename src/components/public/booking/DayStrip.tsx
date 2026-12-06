@@ -53,10 +53,10 @@ export function DayStrip({
           Date
         </p>
         <div className="hidden gap-1 sm:flex">
-          <button type="button" className="btn-quiet h-10 w-10 px-0" aria-label="Earlier dates" onClick={() => nudge(-1)}>
+          <button type="button" className="btn-quiet h-11 w-11 px-0" aria-label="Earlier dates" onClick={() => nudge(-1)}>
             <ChevronLeft size={20} aria-hidden="true" />
           </button>
-          <button type="button" className="btn-quiet h-10 w-10 px-0" aria-label="Later dates" onClick={() => nudge(1)}>
+          <button type="button" className="btn-quiet h-11 w-11 px-0" aria-label="Later dates" onClick={() => nudge(1)}>
             <ChevronRight size={20} aria-hidden="true" />
           </button>
         </div>

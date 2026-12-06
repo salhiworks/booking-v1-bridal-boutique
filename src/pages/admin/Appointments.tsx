@@ -441,7 +441,7 @@ function DetailsDrawer({
               </div>
             </div>
             <p className="field-hint">
-              Ends {formatDbTime(toDbTime(toMinutes(time || row.start_time) + duration))} ({duration} min). As the owner you can book
+              Ends {formatDbTime(toDbTime(toMinutes(time || row.start_time) + duration))} ({duration}&nbsp;min). As the owner you can book
               outside opening hours; overlapping bookings are refused.
             </p>
           </fieldset>

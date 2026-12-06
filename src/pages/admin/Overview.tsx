@@ -102,7 +102,7 @@ export default function Overview() {
               ) : (
                 <ul className="mt-3 divide-y divide-line">
                   {stats.pending.slice(0, 6).map((r) => (
-                    <li key={r.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                    <li key={r.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-3">
                       <div className="min-w-0">
                         <p className="font-bold">{r.full_name}</p>
                         <p className="tnum text-[14px] text-ink-muted">

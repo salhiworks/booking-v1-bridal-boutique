@@ -53,8 +53,9 @@ export function formatDuration(minutes: number): string {
   if (!Number.isFinite(minutes) || minutes <= 0) return '—'
   const h = Math.floor(minutes / 60)
   const m = minutes % 60
-  if (!h) return `${m} min`
-  return m ? `${h} h ${m} min` : `${h} h`
+  // Non-breaking spaces: "1 h 30 min" never splits across lines.
+  if (!h) return `${m}\u00a0min`
+  return m ? `${h}\u00a0h\u00a0${m}\u00a0min` : `${h}\u00a0h`
 }
 
 const priceFmt = new Intl.NumberFormat(SITE.locale, {

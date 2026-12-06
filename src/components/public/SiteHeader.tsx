@@ -34,9 +34,22 @@ export function SiteHeader() {
       {/* The dateline: today's hours and the phone number, the two things clients look for first. */}
       <div className="border-b border-line">
         <div className="wrap flex min-h-[34px] items-center justify-between gap-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-          <p className="tnum min-w-0 truncate">{status ?? ' '}</p>
+          <p className="tnum min-w-0 py-1 leading-snug">
+            {(() => {
+              // Below 380 px the "Closed now ·" prefix gives way, so the opening time always shows.
+              const [lead, rest] = (status ?? ' ').split(' · ')
+              return rest ? (
+                <>
+                  <span className="hidden min-[380px]:inline">{lead} · </span>
+                  {rest}
+                </>
+              ) : (
+                lead
+              )
+            })()}
+          </p>
           {phone && (
-            <a href={telHref(phone)} className="tnum hidden min-h-[34px] shrink-0 items-center text-ink hover:text-primary-dark sm:inline-flex">
+            <a href={telHref(phone)} className="tnum -my-[5px] hidden min-h-[44px] shrink-0 items-center text-ink hover:text-primary-dark sm:inline-flex">
               {phone}
             </a>
           )}
