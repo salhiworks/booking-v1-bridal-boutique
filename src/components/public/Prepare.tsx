@@ -4,7 +4,7 @@ import { COPY } from '@/config'
 /** "Prepare for your appointment": three short editorial notes, edited in src/config.ts. */
 export function Prepare() {
   return (
-    <section id="prepare" aria-labelledby="prepare-title" className="border-t border-line">
+    <section id="prepare" aria-labelledby="prepare-title" className="scroll-mt-28 border-t border-line">
       <div className="wrap grid grid-cols-1 gap-10 py-16 sm:py-20 md:grid-cols-12 md:gap-10 lg:gap-16 lg:py-28">
         <figure className="md:col-span-5 lg:col-span-5">
           <img

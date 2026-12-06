@@ -217,7 +217,7 @@ export function Booking() {
   const price = service ? formatFee(service.price) : null
 
   return (
-    <section ref={sectionRef} id="book" aria-labelledby="book-title" className="border-t border-line">
+    <section ref={sectionRef} id="book" aria-labelledby="book-title" className="scroll-mt-28 border-t border-line">
       <div className="wrap py-16 sm:py-20 lg:py-28">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end lg:gap-10">
           <div className="lg:col-span-7">
@@ -261,7 +261,7 @@ export function Booking() {
           </div>
         ) : (
           <div className="mt-10 grid grid-cols-1 gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-10">
-            <div ref={cardRef} className="panel p-5 sm:p-8 lg:col-span-8 lg:p-10">
+            <div ref={cardRef} className="panel scroll-mt-28 p-5 sm:p-8 lg:col-span-8 lg:p-10">
               {step !== 'done' && (
                 <ol className="mb-8 flex gap-3" aria-label="Booking steps">
                   {STEPS.map(({ n, label }) => {
@@ -317,7 +317,7 @@ export function Booking() {
                 {step === 1 && (
                   <fieldset>
                     <legend className="contents">
-                      <h3 ref={headingRef} tabIndex={-1} className="text-[28px] outline-none sm:text-[32px]">
+                      <h3 ref={headingRef} tabIndex={-1} className="scroll-mt-28 text-[28px] outline-none sm:text-[32px]">
                         Which appointment would you like?
                       </h3>
                     </legend>
@@ -365,7 +365,7 @@ export function Booking() {
 
                 {step === 2 && service && (
                   <div>
-                    <h3 ref={headingRef} tabIndex={-1} className="text-[28px] outline-none sm:text-[32px]">
+                    <h3 ref={headingRef} tabIndex={-1} className="scroll-mt-28 text-[28px] outline-none sm:text-[32px]">
                       Choose a date and time
                     </h3>
                     <p className="mt-2 text-[15px] text-ink-muted">
@@ -420,7 +420,7 @@ export function Booking() {
 
                 {step === 3 && service && (
                   <form onSubmit={submit} noValidate>
-                    <h3 ref={headingRef} tabIndex={-1} className="text-[28px] outline-none sm:text-[32px]">
+                    <h3 ref={headingRef} tabIndex={-1} className="scroll-mt-28 text-[28px] outline-none sm:text-[32px]">
                       Your details
                     </h3>
                     <p className="mt-2 text-[15px] text-ink-muted">The boutique only uses these to arrange your appointment.</p>
@@ -517,7 +517,7 @@ export function Booking() {
                     <p className="eyebrow flex items-center gap-2 text-primary-dark">
                       <CheckCircle2 size={17} aria-hidden="true" /> Request received
                     </p>
-                    <h3 ref={headingRef} tabIndex={-1} className="mt-4 text-[32px] outline-none sm:text-[40px]">
+                    <h3 ref={headingRef} tabIndex={-1} className="scroll-mt-28 mt-4 text-[32px] outline-none sm:text-[40px]">
                       Booking request received
                     </h3>
                     <p className="mt-3 max-w-xl text-[17px] text-ink-muted">

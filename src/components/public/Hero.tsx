@@ -21,7 +21,7 @@ export function Hero() {
   const { requestBooking } = useBookingIntent()
 
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden border-b border-line">
+    <section id="top" aria-labelledby="hero-title" className="relative scroll-mt-28 overflow-hidden border-b border-line">
       <div className="grid grid-cols-1 md:min-h-[600px] md:grid-cols-2 lg:min-h-[max(640px,calc(100svh-108px))] lg:grid-cols-[55fr_45fr]">
         <figure className="relative bg-band">
           <img

@@ -12,7 +12,7 @@ export function HoursBand() {
   const loading = setup === 'loading'
 
   return (
-    <section id="location" aria-labelledby="location-title">
+    <section id="location" aria-labelledby="location-title" className="scroll-mt-28">
       <img
         src={images.rack.src}
         srcSet={images.rack.srcSet}

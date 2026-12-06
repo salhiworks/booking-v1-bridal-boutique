@@ -6,8 +6,6 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    /* The public header is sticky (108 px): anchors, scrollIntoView and focused fields all stop below it. */
-    scroll-padding-top: 7.75rem;
   }
   body {
     @apply bg-page font-sans text-ink antialiased;
@@ -116,6 +114,9 @@
   }
   .input {
     @apply block min-h-[44px] w-full rounded-none border border-field bg-white px-3.5 py-2.5 text-[16px] text-ink placeholder:text-ink-soft transition-colors focus:border-primary focus-visible:outline-offset-0;
+    /* A field focused after a failed submit stops below the sticky header (108 px) with its label in view. */
+    scroll-margin-top: calc(108px + 2.5rem);
+    scroll-margin-bottom: 1rem;
   }
   .input[aria-invalid='true'] {
     @apply border-danger;
