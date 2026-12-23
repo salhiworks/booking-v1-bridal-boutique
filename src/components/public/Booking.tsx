@@ -111,7 +111,7 @@ export function Booking() {
       setStep(intent.startMinutes !== undefined ? 3 : 2)
       pendingFocus.current = 'step'
     } else {
-      setStep(serviceId ? step : 1)
+      setStep(serviceId && step !== 'done' ? step : 1)
       pendingFocus.current = 'section'
     }
     setFocusTick((t) => t + 1)
